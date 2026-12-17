@@ -1,6 +1,6 @@
 class Solution {
     public String convert(String s, int numRows) {
-        if(numRows==1 || s.length()<=numRows) return s;
+        if(s.length()<=numRows || numRows==1 ) return s;
         StringBuilder[] rows=new StringBuilder[numRows];
         int r=0;
         int d=1;
@@ -14,6 +14,5 @@ class Solution {
         StringBuilder ans=new StringBuilder();
         for(StringBuilder ch:rows) ans.append(ch);
         return ans.toString();
-
     }
 }
