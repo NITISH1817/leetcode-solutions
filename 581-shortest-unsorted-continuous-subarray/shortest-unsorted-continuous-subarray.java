@@ -10,7 +10,7 @@ class Solution {
                 end=i;
             }
         }
-        if(start==-1) return 0;
+        if (start==-1) return 0;
         return end-start+1;
     }
 }
