@@ -6,11 +6,10 @@ class Solution {
         int end=-1;
         for(int i=0;i<nums.length;i++){
             if(arr[i]!=nums[i]){
-                if(start==-1) start=i;
-                end=i;
-            }
+            if(start==-1) start=i;
+            end=i;}
         }
-        if (start==-1) return 0;
+        if(start==-1) return 0;
         return end-start+1;
     }
 }
