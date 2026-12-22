@@ -10,8 +10,8 @@ class Solution {
     public int orangesRotting(int[][] grid) {
         int m=grid.length;
         int n=grid[0].length;
-        Queue <Pair> q=new LinkedList<>();
-        int [][] visited=new int[m][n];
+        Queue<Pair> q=new LinkedList<>();
+        int[][] visited=new int[m][n];
         int count=0;
         for(int i=0;i<m;i++){
             for(int j=0;j<n;j++){
@@ -23,8 +23,8 @@ class Solution {
             }
         }
         int l=0;
-        int[] dRow={-1,0,1,0};
-        int[] dCol={0,1,0,-1};
+        int drow[]={-1,0,1,0};
+        int dcol[]={0,1,0,-1};
         if(count==0) return 0;
         while(!q.isEmpty()){
             l++;
@@ -33,18 +33,18 @@ class Solution {
                 int r=q.peek().r;
                 int c=q.peek().c;
                 q.poll();
-            
-            for(int d=0;d<4;d++){
-                int nrow=r+dRow[d];
-                int ncol=c+dCol[d];
-                if(nrow>=0&& nrow<m && ncol>=0 && ncol<n && grid[nrow][ncol]==1 && visited[nrow][ncol]==0){
-                    q.offer(new Pair(nrow,ncol));
-                    visited[nrow][ncol]=1;
-                    count--;
+                for(int d=0;d<4;d++){
+                    int nrow=r+drow[d];
+                    int ncol=c+dcol[d];
+                    if(nrow>=0 && nrow<m && ncol>=0 && ncol<n && grid[nrow][ncol]==1 && 
+                    visited[nrow][ncol]==0){
+                        q.offer(new Pair(nrow,ncol));
+                        visited[nrow][ncol]=1;
+                        count--;
+                    }
                 }
             }
-            }
         }
-        return count==0 ?l-1:-1;
+        return count==0?l-1:-1;
     }
 }
